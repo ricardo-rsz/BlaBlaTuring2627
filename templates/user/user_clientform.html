@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1 class="title">Request user registration</h1>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <label for="email">Email:</label>
+    <input type="email" name="email" id="email" required>
+
+    <br><br>
+
+    <label for="first_name">First name:</label>
+    <input type="text" name="first_name" id="first_name" required>
+
+    <br><br>
+
+    <label for="last_name">Last name:</label>
+    <input type="text" name="last_name" id="last_name" required>
+
+    <br><br>
+
+    <label for="user_type">User type:</label>
+    <input type="text" name="user_type" id="user_type" required>
+
+    <br><br>
+
+    <label for="course">Course:</label>
+    <input type="text" name="course" id="course" required>
+
+    <br><br>
+
+    <button type="submit" class="button is-primary">
+        Send request
+    </button>
+
+</form>
+
+{% endblock %}
