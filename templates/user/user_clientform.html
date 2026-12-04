@@ -21,17 +21,30 @@
 
     <br><br>
 
-    <label for="user_type">User type:</label>
-    <input type="text" name="user_type" id="user_type" required>
+    <label>Type user:</label>
+    <select name="user_type">
+        <option value="ST">Student</option>
+        <option value="TC">Teacher</option>
+        <option value="AD">Administration</option>
+    </select>
 
     <br><br>
 
     <label for="course">Course:</label>
-    <input type="text" name="course" id="course" required>
+    <select name="course" id="course" required>
+        <option value="">1º ASIR</option>
+        <option value="">2º ASIR</option>
+        <option value="">1º DAW</option>
+        <option value="">2º DAW</option>
+        <option value="">1º DAM</option>
+        <option value="">2º DAM</option>
+        <option value="">1º SMR</option>
+        <option value="">2º SMR</option>
+    </select>
 
     <br><br>
 
-    <button type="submit" class="button is-primary">
+    <button type="submit" class="button is-primary is-small">
         Send request
     </button>
 
