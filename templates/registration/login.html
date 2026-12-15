@@ -1,18 +1,35 @@
 {% extends "base.html" %}
-{% block content %}
 
-<form method="POST" action="{% url 'login' %}">
-        {% csrf_token %}
+{% block content %}
+<form method="post" action="{% url 'login' %}">
+    {% csrf_token %}
 
     <h1>Login</h1>
     {{ form.non_field_errors }}
-    <label>Email: </label>
-    <input type="email" name="username" required>
-    <br><br>
-    <label>Password: </label>
-    <input type="password" name="password" required>
-    <br><br>
-    <button class="button is-primary" type="submit" value="login">Login</button>
-</form>
 
+    <label for="{{ form.username.id_for_label }}">Email:</label>
+    <input
+        type="email"
+        name="{{ form.username.html_name }}"
+        id="{{ form.username.id_for_label }}"
+        value="{{ form.username.value|default_if_none:'' }}"
+        required
+    >
+    {{ form.username.errors }}
+
+    <br><br>
+
+    <label for="{{ form.password.id_for_label }}">Password:</label>
+    <input
+        type="password"
+        name="{{ form.password.html_name }}"
+        id="{{ form.password.id_for_label }}"
+        required
+    >
+    {{ form.password.errors }}
+
+    <br><br>
+
+    <button class="button is-primary" type="submit">Login</button>
+</form>
 {% endblock %}
